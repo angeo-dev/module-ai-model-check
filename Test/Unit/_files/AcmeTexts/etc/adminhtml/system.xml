@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<config>
+    <comment>For example <code>gpt-4o</code></comment>
+    <option label="GPT-4.1">gpt-4.1</option>
+</config>

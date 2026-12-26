@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<config><default><acme><openai><model>gpt-4o</model></openai></acme></default></config>

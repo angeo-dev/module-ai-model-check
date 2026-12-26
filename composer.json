@@ -1,0 +1,64 @@
+{
+    "name": "angeo/module-ai-model-check",
+    "description": "Shows which AI models a Magento 2 store uses, when each one stops, and what to use now. Reads the settings of every module and store view, warns in the admin, and has a command for CI. Covers OpenAI, Anthropic Claude and Google Gemini. No requests to the outside.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "magento2",
+        "mage-os",
+        "ai",
+        "openai",
+        "gpt-4o",
+        "claude",
+        "gemini",
+        "deprecation",
+        "end-of-life",
+        "monitoring"
+    ],
+    "homepage": "https://angeo.dev",
+    "support": {
+        "issues": "https://github.com/angeo-dev/module-ai-model-check/issues",
+        "email": "support@angeo.dev"
+    },
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0||~8.6.0",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "magento/framework": ">=103.0.5 <104",
+        "magento/module-backend": ">=102.0.5 <103",
+        "magento/module-config": ">=101.2.5 <102",
+        "magento/module-store": ">=101.1.5 <102"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "magento/magento-coding-standard": "^40.0 || ^41.0",
+        "phpstan/phpstan": ">=2.0 <2.3",
+        "bitexpert/phpstan-magento": "^0.45"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Angeo\\AiModelCheck\\": ""
+        }
+    },
+    "config": {
+        "policy": {
+            "advisories": {
+                "block": false
+            }
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true,
+            "magento/composer-dependency-version-audit-plugin": false,
+            "mage-os/composer-dependency-version-audit-plugin": false,
+            "magento/magento-composer-installer": false,
+            "magento/inventory-composer-installer": false,
+            "laminas/laminas-dependency-plugin": false,
+            "php-http/discovery": false
+        }
+    }
+}

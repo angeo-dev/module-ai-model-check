@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026 Ievgenii Gryshkun (angeo.dev)
+ * MIT License — see LICENSE for full terms.
+ */
+-->
+<!-- The same section as in the AI modules of Mage-OS, so the table stands next to their settings. -->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="ai_integration" translate="label" type="text" sortOrder="900"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>AI Integration</label>
+            <tab>service</tab>
+            <resource>Magento_Backend::ai_integration</resource>
+            <group id="model_check" translate="label" type="text" sortOrder="100" showInDefault="1">
+                <label>AI Model Check</label>
+                <attribute type="expanded">1</attribute>
+                <field id="table" type="note" sortOrder="10" showInDefault="1">
+                    <frontend_model>Angeo\AiModelCheck\Block\Adminhtml\System\Config\Models</frontend_model>
+                </field>
+                <field id="show_message" translate="label comment" type="select" sortOrder="20" showInDefault="1">
+                    <label>Show a Message in the Admin</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>At the top of every admin page, when a model in use has stopped or stops soon.</comment>
+                </field>
+                <field id="warn_days" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Start Warning (Days Before)</label>
+                    <validate>validate-digits validate-digits-range digits-range-1-365</validate>
+                    <comment>From 1 to 365.</comment>
+                    <depends>
+                        <field id="show_message">1</field>
+                    </depends>
+                </field>
+                <field id="ignore_paths" translate="label comment" type="textarea" sortOrder="40" showInDefault="1">
+                    <label>Do Not Warn About These Settings</label>
+                    <comment><![CDATA[One path per line, as in the table above. For example of a provider that you do not use. A path also covers everything below it: <code>acme_ai/openai</code>.]]></comment>
+                    <depends>
+                        <field id="show_message">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

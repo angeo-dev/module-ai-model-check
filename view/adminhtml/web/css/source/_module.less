@@ -1,0 +1,21 @@
+//
+//  AI Model Check: the table on the settings page
+//  _____________________________________________
+
+& when (@media-common = true) {
+    //  The settings page has its own padding for table cells, so the selector must be as specific.
+    .accordion .config .ai-model-check {
+        margin: 0 0 1.5rem;
+
+        .data-row td {
+            border-bottom: .1rem solid #d6d6d6;
+            padding: 1rem;
+            vertical-align: top;
+        }
+    }
+
+    //  After the click on the message, the sticky page header must not cover the title of the group.
+    #ai_integration_model_check-link {
+        scroll-margin-top: 10rem;
+    }
+}

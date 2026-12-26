@@ -1,0 +1,19 @@
+includes:
+    - vendor/bitexpert/phpstan-magento/extension.neon
+
+parameters:
+    level: 8
+
+    paths:
+        - .
+
+    excludePaths:
+        analyseAndScan:
+            - vendor
+            # Needs the test framework of a full Magento installation.
+            - Test/Integration
+            # A sample module that the tests read as text.
+            - Test/Unit/_files
+
+    # Magento core PHPDoc blocks are often inaccurate; do not treat them as facts
+    treatPhpDocTypesAsCertain: false

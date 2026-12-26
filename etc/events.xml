@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026 Ievgenii Gryshkun (angeo.dev)
+ * MIT License — see LICENSE for full terms.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="config_data_save_commit_after">
+        <observer name="ai_model_check_clear" instance="Angeo\AiModelCheck\Observer\ClearReport"/>
+    </event>
+    <event name="config_data_delete_commit_after">
+        <observer name="ai_model_check_clear" instance="Angeo\AiModelCheck\Observer\ClearReport"/>
+    </event>
+</config>

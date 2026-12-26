@@ -1,0 +1,56 @@
+<?php
+/**
+ * Copyright (c) 2026 Ievgenii Gryshkun (angeo.dev)
+ * MIT License — see LICENSE for full terms.
+ */
+
+use Angeo\AiModelCheck\Block\Adminhtml\System\Config\Models;
+use Magento\Framework\Escaper;
+
+/** @var Models $block */
+/** @var Escaper $escaper */
+
+$findings = $block->getFindings();
+?>
+<?php if ($findings === []): ?>
+    <p><?= $escaper->escapeHtml(__('No setting names an AI model with an end date.')) ?></p>
+<?php else: ?>
+    <table class="data-grid ai-model-check">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Model')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Stops')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Use now')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Setting')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($findings as $finding): ?>
+            <tr class="data-row">
+                <td><?= $escaper->escapeHtml($finding->model) ?><br/>
+                    <small><?= $escaper->escapeHtml($finding->provider) ?></small></td>
+                <td><?= $escaper->escapeHtml($block->day($finding->ends)) ?></td>
+                <td><span class="<?= $escaper->escapeHtmlAttr($block->getStatusClass($finding)) ?>"><span>
+                    <?= $escaper->escapeHtml($block->getStatus($finding)) ?></span></span></td>
+                <td><?= $escaper->escapeHtml($finding->replacement) ?></td>
+                <td><a href="<?= $escaper->escapeUrl($block->getSettingUrl($finding)) ?>"><?=
+                    $escaper->escapeHtml($finding->place) ?></a><br/>
+                    <small><?= $escaper->escapeHtml($finding->scope) ?></small></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    <p><?= $escaper->escapeHtml(__(
+        'Send one test request after each change. Newer models refuse some older parameters, for example '
+        . 'temperature and max_tokens, so a new name alone is sometimes not enough.'
+    )) ?></p>
+<?php endif; ?>
+<p><?= $escaper->escapeHtml(__('End dates checked on %1.', $block->getListDate())) ?>
+    <?php if ($block->isListOld()): ?>
+        <strong><?= $escaper->escapeHtml(__(
+            'That is more than 90 days ago. Update the module to get the newest dates.'
+        )) ?></strong>
+    <?php endif; ?>
+    <?= $escaper->escapeHtml(__('To look in the code of modules too, run:')) ?>
+    <code>bin/magento ai-models:check --code</code></p>

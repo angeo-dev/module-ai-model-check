@@ -1,0 +1,28 @@
+"Feature is off","Feature is off"
+Ignored,Ignored
+"Stops today","Stops today"
+Stopped,Stopped
+"%1 days left","%1 days left"
+"AI models that stop today: %1.","AI models that stop today: %1."
+"AI models that stopped on %1: %2.","AI models that stopped on %1: %2."
+"AI models that stop on %1, in %2 days: %3.","AI models that stop on %1, in %2 days: %3."
+"<a href=""%1"">See which settings name them, and what to use now</a>.","<a href=""%1"">See which settings name them, and what to use now</a>."
+"No setting names an AI model with an end date.","No setting names an AI model with an end date."
+Model,Model
+Stops,Stops
+Status,Status
+"Use now","Use now"
+Setting,Setting
+"Send one test request after each change. Newer models refuse some older parameters, for example temperature and max_tokens, so a new name alone is sometimes not enough.","Send one test request after each change. Newer models refuse some older parameters, for example temperature and max_tokens, so a new name alone is sometimes not enough."
+"End dates checked on %1.","End dates checked on %1."
+"That is more than 90 days ago. Update the module to get the newest dates.","That is more than 90 days ago. Update the module to get the newest dates."
+"To look in the code of modules too, run:","To look in the code of modules too, run:"
+"AI Integration Section","AI Integration Section"
+"AI Integration","AI Integration"
+"AI Model Check","AI Model Check"
+"Show a Message in the Admin","Show a Message in the Admin"
+"At the top of every admin page, when a model in use has stopped or stops soon.","At the top of every admin page, when a model in use has stopped or stops soon."
+"Start Warning (Days Before)","Start Warning (Days Before)"
+"From 1 to 365.","From 1 to 365."
+"Do Not Warn About These Settings","Do Not Warn About These Settings"
+"One path per line, as in the table above. For example of a provider that you do not use. A path also covers everything below it: <code>acme_ai/openai</code>.","One path per line, as in the table above. For example of a provider that you do not use. A path also covers everything below it: <code>acme_ai/openai</code>."
